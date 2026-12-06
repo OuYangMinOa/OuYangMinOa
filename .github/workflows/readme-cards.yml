@@ -18,28 +18,47 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Generate stats card
+      - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=OuYangMinOa&count_private=true&include_all_commits=true&theme=radical
+          options: username=OuYangMinOa&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&ring_color=a78bfa&hide=contribs&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
           path: profile/stats.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
-      - name: Generate top languages card
+      - name: Top languages card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=OuYangMinOa&layout=compact&theme=radical
+          # bongo_cat_auto_click is mostly a Roff file and drowned out everything else
+          options: username=OuYangMinOa&layout=compact&langs_count=8&card_width=360&size_weight=0.5&count_weight=0.5&exclude_repo=bongo_cat_auto_click&hide=jupyter%20notebook,css,html&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate pin card
+      - name: Pin cards
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=OuYangMinOa&repo=Lyto-Different-Color&theme=radical
+          options: username=OuYangMinOa&repo=auto_clip&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
+          path: profile/pin-auto_clip.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=OuYangMinOa&repo=wtpool&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
+          path: profile/pin-wtpool.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=OuYangMinOa&repo=Lyto-Different-Color&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
           path: profile/pin-Lyto-Different-Color.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=OuYangMinOa&repo=Xiao-Xia&bg_color=0d1117&title_color=c084fc&icon_color=22d3ee&text_color=c9d1d9&border_color=30363d&border_radius=12
+          path: profile/pin-Xiao-Xia.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit cards
@@ -50,3 +69,24 @@ jobs:
           git commit -m "Update README cards [skip ci]" || exit 0
           git pull --rebase
           git push
+
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: OuYangMinOa
+          outputs: |
+            dist/snake-dark.svg?color_snake=#22d3ee&color_dots=#161b22,#3b0764,#6d28d9,#a78bfa,#f0abfc
+            dist/snake-light.svg?color_snake=#0891b2&color_dots=#ebedf0,#e9d5ff,#c084fc,#9333ea,#6b21a8
+
+      # Kept on its own branch (history not kept) so the main branch doesn't grow every day
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
