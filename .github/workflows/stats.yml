@@ -12,6 +12,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN }}
           committer_token: ${{ secrets.GITHUB_TOKEN }}
           user: OuYangMinOa
-          filename: metrics.svg
-          base: header, activity, repositories, metadata
+          filename: profile/isocalendar.svg
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
           config_timezone: Asia/Taipei
