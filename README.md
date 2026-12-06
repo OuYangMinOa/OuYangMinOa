@@ -2,8 +2,8 @@
 
 ![Metrics](./metrics.svg)
 
-![OuYang's GitHub stats](https://github-readme-stats.vercel.app/api?username=OuYangMinOa&count_private=true&include_all_commits=true&theme=radical)
+![OuYang's GitHub stats](./profile/stats.svg)
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=OuYangMinOa&layout=compact&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
+[![Top Langs](./profile/top-langs.svg)](https://github.com/OuYangMinOa?tab=repositories)
 
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=OuYangMinOa&repo=Lyto-Different-Color&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
+[![Lyto-Different-Color](./profile/pin-Lyto-Different-Color.svg)](https://github.com/OuYangMinOa/Lyto-Different-Color)
